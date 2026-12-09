@@ -5,7 +5,7 @@ jobs:
     steps:
       - name: check-spelling
         id: spelling
-        uses: check-spelling-sandbox/check-spelling@ca0a395b757b2202c71bebbb344da8dda98194d7
+        uses: check-spelling-sandbox/check-spelling@0739c27db97aba2e31860611b81b210c6c40ee54
         with:
           suppress_push_for_open_pull_request: ${{ github.actor != 'dependabot[bot]' && 1 }}
           check_file_names: 1
@@ -33,7 +33,10 @@ jobs:
               "": []
             }
           replace-action-versions: |
-            { "actions/checkout@v7": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1" }
+            {
+              "actions/checkout@v7": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "actions/upload-artifact@v7": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+            }
     name: ${{ github.event_name == 'pull_request' && 'Spelling gate' || 'Check Spelling (push)' }}
     permissions:
       contents: read
