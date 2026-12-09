@@ -87,12 +87,14 @@ jobs:
       # note: If you use only_check_changed_files, you do not want cancel-in-progress
       cancel-in-progress: true
     steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        
       - name: check-spelling
         id: spelling
         uses: check-spelling/check-spelling@4d84e1a95afe6d8ca863d45630146e7163be392d
         with:
           suppress_push_for_open_pull_request: ${{ github.actor != 'dependabot[bot]' && 1 }}
-          checkout: true
           check_file_names: 1
           check_commit_messages: commits, title, description
           spell_check_this: check-spelling/spell-check-this@prerelease
@@ -129,12 +131,14 @@ jobs:
     concurrency:
       group: spelling-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
     steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
       - name: check-spelling
         id: spelling
         uses: check-spelling/check-spelling@4d84e1a95afe6d8ca863d45630146e7163be392d
         with:
           suppress_push_for_open_pull_request: ${{ github.actor != 'dependabot[bot]' && 1 }}
-          checkout: true
           check_file_names: 1
           check_commit_messages: commits, title, description
           spell_check_this: check-spelling/spell-check-this@prerelease
@@ -177,9 +181,10 @@ jobs:
       group: spelling-update-${{ github.event.issue.number }}
       cancel-in-progress: false
     steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - name: apply spelling updates
         uses: check-spelling/check-spelling@4d84e1a95afe6d8ca863d45630146e7163be392d
         with:
           experimental_apply_changes_via_bot: 1
-          checkout: true
           ssh_key: '${{ secrets.CHECK_SPELLING }}'
