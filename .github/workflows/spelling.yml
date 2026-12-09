@@ -136,7 +136,7 @@ jobs:
 
       - name: check-spelling
         id: spelling
-        uses: check-spelling/check-spelling@4d84e1a95afe6d8ca863d45630146e7163be392d
+        uses: check-spelling/check-spelling@d938fd823bafe0defe298b17b9394f1468838d44
         with:
           suppress_push_for_open_pull_request: ${{ github.actor != 'dependabot[bot]' && 1 }}
           check_file_names: 1
