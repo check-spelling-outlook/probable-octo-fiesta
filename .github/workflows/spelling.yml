@@ -5,7 +5,7 @@ jobs:
     steps:
       - name: check-spelling
         id: spelling
-        uses: check-spelling-sandbox/check-spelling@0739c27db97aba2e31860611b81b210c6c40ee54
+        uses: check-spelling-sandbox/check-spelling@7bf02716c65148cbedca177aa332d7b41f86014f
         with:
           suppress_push_for_open_pull_request: ${{ github.actor != 'dependabot[bot]' && 1 }}
           check_file_names: 1
